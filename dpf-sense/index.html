@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DPF Sense for BMW is an Android app for monitoring diesel particulate filter regeneration. Explore the app, supported connections, and language options.">
+  <meta name="description" content="Monitor DPF regeneration on a compatible BMW diesel and get voice alerts when the cycle starts and ends.">
   <link rel="canonical" href="https://dragmark.github.io/dpf-sense/">
   <link rel="alternate" hreflang="hr" href="https://dragmark.github.io/dpf-sense/hr/">
-  <link rel="alternate" hreflang="en" href="https://dragmark.github.io/dpf-sense/en/">
+  <link rel="alternate" hreflang="en" href="https://dragmark.github.io/dpf-sense/">
   <link rel="alternate" hreflang="de" href="https://dragmark.github.io/dpf-sense/de/">
   <link rel="alternate" hreflang="fr" href="https://dragmark.github.io/dpf-sense/fr/">
   <link rel="alternate" hreflang="it" href="https://dragmark.github.io/dpf-sense/it/">
@@ -23,49 +23,112 @@
 <header class="site-header">
   <div class="shell header-layout dpf-header-layout">
     <a class="wordmark" href="/"><img class="mark" src="/assets/dragmark-dm.png" alt="" width="36" height="36"><span>DragMark<span class="wordmark-apps"> Apps</span></span></a>
-    <nav class="site-nav dpf-nav" aria-label="DPF Sense for BMW">
-      <a href="/dpf-sense/en/#screenshots">App screenshots</a>
-      <a href="/dpf-sense/en/#compatibility">Compatibility</a>
-      <a href="/dpf-sense/en/#support">Support</a>
+    <nav class="site-nav dpf-nav" aria-label="DPF Sense for BMW – DPF Regeneration Monitor">
+      <a href="#screenshots">App screenshots</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#support">Support</a>
     </nav>
-    <a class="dpf-language-toggle" href="#languages" aria-label="Choose your language"><span class="dpf-language-name">Languages</span><span class="dpf-language-code" aria-hidden="true">EN</span> <span aria-hidden="true">⌄</span></a>
+    <details class="dpf-language-picker" id="languages">
+      <summary aria-label="Languages"><span class="dpf-language-name">English</span><span class="dpf-language-code" aria-hidden="true">EN</span> <span aria-hidden="true">⌄</span></summary>
+      <nav class="dpf-language-list" aria-label="Languages">
+        <a href="/dpf-sense/hr/" lang="hr" hreflang="hr">Hrvatski</a>
+        <a href="/dpf-sense/" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="/dpf-sense/de/" lang="de" hreflang="de">Deutsch</a>
+        <a href="/dpf-sense/fr/" lang="fr" hreflang="fr">Français</a>
+        <a href="/dpf-sense/it/" lang="it" hreflang="it">Italiano</a>
+        <a href="/dpf-sense/sl/" lang="sl" hreflang="sl">Slovenščina</a>
+      </nav>
+    </details>
   </div>
 </header>
 <main id="main">
   <section class="hero dpf-hero shell">
     <div class="hero-copy">
       <h1>DPF Sense <span>for BMW</span></h1>
-      <p class="lead">Follow diesel particulate filter (DPF) regeneration on compatible BMW F- and G-series diesels. See live readings and get voice alerts when regeneration starts and ends.</p>
-      <p>Use a compatible OBD-II adapter or an ENET (OBD LAN) cable with your Android phone. Tested examples include the BMW F21 and 2017 BMW 520d (G30).</p>
+      <p class="lead">Monitor DPF regeneration on a compatible BMW diesel and get voice alerts when the cycle starts and ends.</p>
+      <p>The Android app shows live engine and diesel particulate filter readings. Monitoring requires a compatible OBD-II adapter or ENET (OBD LAN) cable.</p>
       <p><a class="button button-primary" href="https://play.google.com/store/apps/details?id=hr.dpfmonitor">Get it on Google Play</a></p>
     </div>
     <div class="hero-scene dpf-scene">
-      <a href="/dpf-sense/en/#screenshots">
-        <img src="/dpf-sense/assets/regeneration.webp" width="540" height="960" alt="See DPF Sense screenshots">
+      <a href="#screenshots">
+        <img src="/dpf-sense/assets/regeneration.webp" width="540" height="960" alt="Regeneration in progress">
       </a>
     </div>
   </section>
   <div class="shell dpf-content">
-    <section id="languages" class="panel">
-    <h2>Choose your language</h2>
-    <p>See screenshots, connection instructions, and what’s included in Free and Pro.</p>
-    <nav class="dpf-language-links" aria-label="Available languages">
-      <a href="/dpf-sense/hr/" lang="hr" hreflang="hr">Hrvatski</a>
-      <a href="/dpf-sense/en/" lang="en" hreflang="en">English</a>
-      <a href="/dpf-sense/de/" lang="de" hreflang="de">Deutsch</a>
-      <a href="/dpf-sense/fr/" lang="fr" hreflang="fr">Français</a>
-      <a href="/dpf-sense/it/" lang="it" hreflang="it">Italiano</a>
-      <a href="/dpf-sense/sl/" lang="sl" hreflang="sl">Slovenščina</a>
-    </nav>
+    <section id="screenshots">
+    <h2>App screenshots</h2>
+    <div class="dpf-gallery">
+      <figure>
+        <a href="/dpf-sense/assets/regeneration.webp"><img src="/dpf-sense/assets/regeneration.webp" width="540" height="960" alt="Regeneration in progress" loading="lazy" decoding="async"></a>
+        <figcaption>Regeneration in progress</figcaption>
+      </figure>
+      <figure>
+        <a href="/dpf-sense/assets/live-data.webp"><img src="/dpf-sense/assets/live-data.webp" width="540" height="960" alt="Live readings" loading="lazy" decoding="async"></a>
+        <figcaption>Live readings</figcaption>
+      </figure>
+      <figure>
+        <a href="/dpf-sense/assets/history.webp"><img src="/dpf-sense/assets/history.webp" width="540" height="960" alt="Regeneration history" loading="lazy" decoding="async"></a>
+        <figcaption>Regeneration history</figcaption>
+      </figure>
+    </div>
   </section>
-  <p class="dpf-quick-links"><a href="/dpf-sense/en/#support">Support</a> <a href="/dpf-sense/privacy.html">Privacy policy / Pravila privatnosti</a></p>
+  <section id="compatibility" class="panel">
+<h2>BMW F- and G-series diesel compatibility</h2>
+<p>Monitor DPF regeneration in real time on compatible BMW diesel vehicles with a compatible OBD-II adapter or ENET cable. DPF Sense was tested on a 2017 BMW 520d (G30) with the UniCarScan UCSI-2000 Bluetooth adapter. We also successfully tested DPF Sense on a BMW F21 and verified a wired ENET connection.</p>
+<p>Available readings vary by vehicle, engine control unit and adapter. If you use a different setup, <a href="mailto:dragmark.apps@gmail.com">contact us</a> with your BMW model, model year and adapter model so we can help you check compatibility.</p>
+  </section>
+  <section id="setup">
+    <h2>How to connect</h2>
+    <div class="dpf-grid">
+      <div class="panel"><h3>Bluetooth Classic</h3><p>For Bluetooth Classic, pair the adapter in Android settings first. Open the Adapter tab in the app, select your model and device, and grant Nearby devices access if Android asks.</p></div>
+      <div class="panel"><h3>ENET (OBD LAN)</h3><p>Connect the ENET (OBD LAN) cable to the vehicle’s OBD port and to your phone through a compatible USB-C Ethernet adapter. Select ENET in the Adapter tab. Use automatic address discovery if it is available for the selected profile.</p></div>
+    </div>
+    <p class="setup-note">While parked, start monitoring and wait for the first readings.</p>
+  </section>
+  <section id="plans">
+    <h2>Free and Pro</h2>
+    <div class="dpf-grid">
+      <div class="panel"><h3>Free</h3><p>Manual monitoring for up to one hour per session, live readings, and basic voice alerts.</p></div>
+      <div class="panel"><h3>DPF Sense Pro</h3><p>Automatic monitoring, regeneration history, customizable dashboard cards, custom voice messages, and engine fault code reading. One-time purchase with no subscription.</p></div>
+    </div>
+  </section>
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Will it work with my BMW?</summary>
+      <p>Tested examples include the F21 and the 2017 520d (G30). For other setups, send us your BMW model, model year, and adapter model.</p>
+    </details>
+    <details>
+      <summary>Which adapter do I need?</summary>
+      <p>Use a compatible OBD-II adapter or ENET cable. We tested the UniCarScan UCSI-2000 Bluetooth adapter and a wired ENET connection.</p>
+    </details>
+    <details>
+      <summary>Does the app start regeneration?</summary>
+      <p>DPF Sense monitors regeneration controlled by the vehicle and gives voice alerts when the reported status changes.</p>
+    </details>
+  </section>
+  <section id="support">
+<h2>Get support</h2>
+<p>Email <a href="mailto:dragmark.apps@gmail.com">dragmark.apps@gmail.com</a> with your app version, Android version, adapter model and a description of the issue. Do not send your VIN or Bluetooth address. Review any log or screenshot before sharing it.</p>
+<p><a class="button button-outline" href="/dpf-sense/privacy.html#en">Read the privacy policy</a></p>
+  </section>
   </div>
 </main>
-<footer class="site-footer dpf-footer"><div class="shell">DPF Sense · <a href="/">DragMark Apps</a> · <a href="mailto:dragmark.apps@gmail.com">dragmark.apps@gmail.com</a><br>Independent app. BMW is a trademark of its respective owner. DPF Sense is not affiliated with or endorsed by BMW.</div></footer>
+<footer class="site-footer dpf-footer"><div class="shell">DPF Sense · <a href="/">DragMark Apps</a> · <a href="mailto:dragmark.apps@gmail.com">dragmark.apps@gmail.com</a><br>Independent app. BMW is a trademark of its respective owner; no affiliation or endorsement is implied.</div></footer>
 <script>
-  const legacyLanguage = location.hash.slice(1);
-  const legacyLink = [...document.querySelectorAll('a[hreflang]')].find(link => link.hreflang === legacyLanguage);
-  if (legacyLink) location.replace(legacyLink.href);
+  const legacyAnchor = location.hash.slice(1);
+  const languages = document.querySelector("#languages");
+  if (legacyAnchor === "languages") {
+    languages.open = true;
+  } else {
+    const language = [...languages.querySelectorAll("a[hreflang]")].find(link => link.hreflang === legacyAnchor);
+    if (language) {
+      const target = new URL(language.href);
+      target.search = location.search;
+      location.replace(target.href);
+    }
+  }
 </script>
 </body>
 </html>
