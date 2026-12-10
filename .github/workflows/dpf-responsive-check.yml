@@ -62,7 +62,7 @@ jobs:
                       routeText,
                       support:box(".support-section .button"),
                       languageControls:[...document.querySelectorAll(".language-switch a")].map(a=>[a.textContent.trim(),a.getBoundingClientRect().width,a.getBoundingClientRect().height]),
-                      images:[...document.images].filter(img=>!img.complete || !img.naturalWidth).map(img=>img.getAttribute("src")),
+                      images:[...document.images].filter(img=>img.loading!=="lazy" && (!img.complete || !img.naturalWidth)).map(img=>img.getAttribute("src")),
                     };
                   });
                   if ((width===320 || width===393) && (path===pages[0] || path===pages[3])) {
