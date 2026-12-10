@@ -1,0 +1,90 @@
+name: DPF Sense mobile browser check
+on:
+  push:
+    branches: [qa/dpf-responsive-check]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Measure DPF Sense at narrow and desktop breakpoints
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/dpf-qa" --no-audit --no-fund playwright@1.58.2
+          export QA_CHROME="$(command -v google-chrome)"
+          test -x "$QA_CHROME"
+          python3 -m http.server 8123 --bind 127.0.0.1 > "$RUNNER_TEMP/dpf-http.log" 2>&1 &
+          trap 'kill "$!" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-connrefused --silent --fail http://127.0.0.1:8123/dpf-sense/ > /dev/null
+          cat > "$RUNNER_TEMP/dpf-mobile.cjs" <<'JAVASCRIPT'
+          const { chromium } = require(process.env.RUNNER_TEMP + "/dpf-qa/node_modules/playwright");
+          const fs = require("node:fs/promises");
+          const pages = ["/dpf-sense/","/dpf-sense/en/","/dpf-sense/hr/","/dpf-sense/de/","/dpf-sense/fr/","/dpf-sense/it/","/dpf-sense/sl/"];
+          const root = "http://127.0.0.1:8123";
+          (async () => {
+            const browser = await chromium.launch({executablePath:process.env.QA_CHROME,args:["--no-sandbox"]});
+            await fs.mkdir("dpfsense-mobile-qa",{recursive:true});
+            const report=[];
+            try {
+              for(const width of [320,360,393,430,690,691,768]) {
+                const narrow=width <= 430;
+                const page = await browser.newPage({viewport:{width,height:850},deviceScaleFactor:1,isMobile:narrow,hasTouch:narrow});
+                for(const path of pages){
+                  await page.goto(root+path,{waitUntil:"load"});
+                  const selectors = await page.evaluate(() => {
+                    const box = s => {
+                      const e = document.querySelector(s);
+                      if (!e) return null;
+                      const r = e.getBoundingClientRect();
+                      return [r.x,r.y,r.width,r.height].map(Math.round);
+                    };
+                    return {
+                      viewport:document.documentElement.clientWidth, contentWidth:document.documentElement.scrollWidth,
+                      header:box(".header-layout"),nav:box(".dpf-nav"), language:box(".dpf-language-toggle, .dpf-language-picker"), 
+                      logo:box(".wordmark"), title:box("h1"),cta:box(".dpf-hero .button"),
+                      preview:box(".dpf-scene"),gallery:box(".dpf-gallery"),
+                      imageSizes:[...document.querySelectorAll(".dpf-gallery img")].map(e=>Math.round(e.getBoundingClientRect().width)),
+                      bodyBg:getComputedStyle(document.body).backgroundColor
+                    };
+                  });
+                  if (width===393 && [pages[0],pages[2]].includes(path)) {
+                    await page.screenshot({path:"dpfsense-mobile-qa/"+(path===pages[0]?"overview":"croatian")+"-393.png",fullPage:true});
+                  }
+                  let menu;
+                  const summary=page.locator(".dpf-language-picker summary");
+                  if(await summary.count()){
+                    await summary.click();
+                    const nav=page.locator(".dpf-language-list");
+                    const visible=await nav.isVisible();
+                    const rect=await nav.boundingBox();
+                    const options=await nav.locator("a").count();
+                    menu={visible,rect,options};
+                    if(width===320&&path===pages[4]) await page.screenshot({path:"dpfsense-mobile-qa/french-menu-320.png"});
+                  }
+                  report.push({width,path,...selectors,menu});
+                }
+                await page.close();
+              }
+            } finally {await browser.close();}
+            await fs.writeFile("dpfsense-mobile-qa/layout.json",JSON.stringify(report,null,2));
+            console.log("Measured "+report.length+" viewports and pages");
+            const overflows=report.filter(x=>x.contentWidth>x.viewport || (x.menu&&(!x.menu.visible||x.menu.rect?.x<0||x.menu.rect?.x+x.menu.rect?.width>x.viewport+1)));
+            console.log(JSON.stringify(overflows));
+          })().catch(err=>{console.error(err);process.exitCode=1;});
+          JAVASCRIPT
+          node "$RUNNER_TEMP/dpf-mobile.cjs"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dpf-sense-mobile-check
+          path: dpfsense-mobile-qa/
+          if-no-files-found: error
+          retention-days: 1
