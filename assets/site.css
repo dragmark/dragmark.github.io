@@ -252,5 +252,6 @@ img { max-width: 100%; }
 @media (max-width: 350px) {
   .wordmark { font-size: 17px; }
   .wordmark .mark { width: 32px; height: 32px; flex-basis: 32px; }
+  .support-section .button-outline { gap: 8px; padding-inline: 10px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

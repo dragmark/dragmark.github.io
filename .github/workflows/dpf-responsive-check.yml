@@ -61,6 +61,13 @@ jobs:
                       logo:box(".wordmark"), title:box("h1"),scene:box(".hero-scene"),route:box(".route-preview"),
                       routeText,
                       support:box(".support-section .button"),
+                        supportLines:[...document.querySelectorAll('.support-section a[href^="mailto:"]')].map(link=>{
+                          const text=[...link.childNodes].find(x=>x.nodeType===3&&x.textContent.includes("@"));
+                          if(!text)return 0;
+                          const range=document.createRange();
+                          range.selectNodeContents(text);
+                          return range.getClientRects().length;
+                        }),
                       languageControls:[...document.querySelectorAll(".language-switch a")].map(a=>[a.textContent.trim(),a.getBoundingClientRect().width,a.getBoundingClientRect().height]),
                       images:[...document.images].filter(img=>img.loading!=="lazy" && (!img.complete || !img.naturalWidth)).map(img=>img.getAttribute("src")),
                     };
@@ -82,6 +89,7 @@ jobs:
               if([logo,language,row.nav].some(box=>box && (box[0]<header[0]-1 || box[0]+box[2]>header[0]+header[2]+1))) problems.push("header overflows");
               if(logo[0]+logo[2]>language[0]+1) problems.push("brand and languages overlap");
               if(routeText.some(([s,l,r,t,b])=>l<scene[0]-1||r>scene[0]+scene[2]+1||t<scene[1]-1||b>scene[1]+scene[3]+1)) problems.push("route text is clipped");
+              if(row.width===320 && row.supportLines.some(n=>n>1)) problems.push("support email wraps");
               if(row.languageControls.some(([,width,height])=>width<44||height<44)) problems.push("language target too small");
           if(row.images.length) problems.push("image not loaded");
               return problems.map(problem=>({width:row.width,path:row.path,problem}));
