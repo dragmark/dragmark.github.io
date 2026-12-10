@@ -78,11 +78,17 @@ jobs:
             await fs.writeFile("dpfsense-mobile-qa/layout.json",JSON.stringify(report,null,2));
             console.log("Measured "+report.length+" viewports and pages");
             const overflows=report.filter(x=>x.contentWidth>x.viewport || (x.menu&&(!x.menu.visible||x.menu.rect?.x<0||x.menu.rect?.x+x.menu.rect?.width>x.viewport+1)));
-            console.log(JSON.stringify(overflows));
+            const headerOverflow = report.filter(x => {
+            const right = x.header[0] + x.header[2] + 1;
+            return [x.logo,x.language,x.nav].some(box => box && box[0] + box[2] > right);
+          });
+          console.log(JSON.stringify({ overflows, headerOverflow }));
+          if (overflows.length || headerOverflow.length) process.exitCode = 1;
           })().catch(err=>{console.error(err);process.exitCode=1;});
           JAVASCRIPT
           node "$RUNNER_TEMP/dpf-mobile.cjs"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: dpf-sense-mobile-check
           path: dpfsense-mobile-qa/
