@@ -232,7 +232,8 @@ img { max-width: 100%; }
 }
 @media (max-width: 690px) {
   .shell { width: calc(100% - 36px); }
-  .header-layout { grid-template-columns: 1fr auto; min-height: 65px; gap: 0 12px; padding-block: 5px 3px; }
+  .header-layout { grid-template-columns: minmax(0, 1fr) auto; min-height: 65px; gap: 0 8px; padding-block: 5px 3px; }
+  .header-layout .wordmark { min-width: 0; gap: 8px; line-height: 1.15; white-space: normal; }
   .site-nav { grid-column: 1 / -1; grid-row: 2; gap: 22px; }
   .language-switch { grid-column: 2; grid-row: 1; }
   .hero { grid-template-columns: 1fr; gap: 30px; padding-block: 34px 32px; }
@@ -247,5 +248,9 @@ img { max-width: 100%; }
   .route-preview { right: 5%; width: 63%; }
   .product-preview { inset: auto; width: 83%; }
   .footer-layout { flex-wrap: wrap; gap: 0 12px; padding-block: 7px; }
+}
+@media (max-width: 350px) {
+  .wordmark { font-size: 17px; }
+  .wordmark .mark { width: 32px; height: 32px; flex-basis: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
