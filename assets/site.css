@@ -54,27 +54,11 @@ img { max-width: 100%; }
 }
 .wordmark-apps { color: var(--muted); font-weight: 550; }
 .mark {
-  width: 31px;
-  height: 31px;
-  flex: 0 0 31px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  border-radius: 8px;
-  background: #19333b;
-  color: var(--teal);
-}
-.mark i {
   display: block;
-  width: 3px;
-  height: 10px;
-  border-radius: 4px;
-  background: currentColor;
-  transform: rotate(27deg);
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
 }
-.mark i:nth-child(2) { height: 16px; }
-.mark i:nth-child(3) { height: 13px; }
 .site-nav, .language-switch { display: flex; align-items: center; }
 .site-nav { gap: 28px; }
 .site-nav a, .language-switch a {
