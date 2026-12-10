@@ -12,39 +12,53 @@
   <link rel="alternate" hreflang="it" href="https://dragmark.github.io/dpf-sense/it/">
   <link rel="alternate" hreflang="sl" href="https://dragmark.github.io/dpf-sense/sl/">
   <link rel="alternate" hreflang="x-default" href="https://dragmark.github.io/dpf-sense/">
+  <meta name="theme-color" content="#0b1018">
+  <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/dpf-sense/assets/site.css">
   <link rel="icon" href="/assets/dragmark-dm.png" type="image/png" sizes="192x192">
   <title>DPF Sense for BMW – DPF Regeneration Monitor</title>
 </head>
 <body>
-<header>
-  <div class="header-inner">
-    <a class="brand" href="/dpf-sense/">DPF Sense for BMW</a>
-    <nav aria-label="DPF Sense for BMW – DPF Regeneration Monitor">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="wordmark" href="/"><img class="mark" src="/assets/dragmark-dm.png" alt="" width="36" height="36"><span>DragMark<span class="wordmark-apps"> Apps</span></span></a>
+    <nav class="site-nav dpf-nav" aria-label="DPF Sense for BMW – DPF Regeneration Monitor">
       <a href="#screenshots">App screenshots</a>
       <a href="#compatibility">Compatibility</a>
       <a href="#support">Support</a>
     </nav>
-    <nav aria-label="Languages" class="languages">
-      <a href="/dpf-sense/hr/" lang="hr" hreflang="hr">Hrvatski</a>
-      <a href="/dpf-sense/en/" lang="en" hreflang="en" aria-current="page">English</a>
-      <a href="/dpf-sense/de/" lang="de" hreflang="de">Deutsch</a>
-      <a href="/dpf-sense/fr/" lang="fr" hreflang="fr">Français</a>
-      <a href="/dpf-sense/it/" lang="it" hreflang="it">Italiano</a>
-      <a href="/dpf-sense/sl/" lang="sl" hreflang="sl">Slovenščina</a>
-    </nav>
+    <details class="dpf-language-picker">
+      <summary aria-label="Languages">English <span aria-hidden="true">⌄</span></summary>
+      <nav class="dpf-language-list" aria-label="Languages">
+        <a href="/dpf-sense/hr/" lang="hr" hreflang="hr">Hrvatski</a>
+        <a href="/dpf-sense/en/" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="/dpf-sense/de/" lang="de" hreflang="de">Deutsch</a>
+        <a href="/dpf-sense/fr/" lang="fr" hreflang="fr">Français</a>
+        <a href="/dpf-sense/it/" lang="it" hreflang="it">Italiano</a>
+        <a href="/dpf-sense/sl/" lang="sl" hreflang="sl">Slovenščina</a>
+      </nav>
+    </details>
   </div>
 </header>
-<main>
-  <section class="hero">
-<h1>DPF Sense for BMW</h1>
-<p class="lead">Monitor DPF regeneration on a compatible BMW diesel and get voice alerts when the cycle starts and ends.</p>
-<p>The Android app shows live engine and diesel particulate filter readings. Monitoring requires a compatible OBD-II adapter or ENET (OBD LAN) cable.</p>
-<p><a class="button" href="https://play.google.com/store/apps/details?id=hr.dpfmonitor">Get it on Google Play</a></p>
+<main id="main">
+  <section class="hero dpf-hero shell">
+    <div class="hero-copy">
+      <h1>DPF Sense <span>for BMW</span></h1>
+      <p class="lead">Monitor DPF regeneration on a compatible BMW diesel and get voice alerts when the cycle starts and ends.</p>
+      <p>The Android app shows live engine and diesel particulate filter readings. Monitoring requires a compatible OBD-II adapter or ENET (OBD LAN) cable.</p>
+      <p><a class="button button-primary" href="https://play.google.com/store/apps/details?id=hr.dpfmonitor">Get it on Google Play</a></p>
+    </div>
+    <div class="hero-scene dpf-scene">
+      <a href="#screenshots">
+        <img src="/dpf-sense/assets/regeneration.webp" width="540" height="960" alt="Regeneration in progress">
+      </a>
+    </div>
   </section>
-  <section id="screenshots">
+  <div class="shell dpf-content">
+    <section id="screenshots">
     <h2>App screenshots</h2>
-    <div class="gallery">
+    <div class="dpf-gallery">
       <figure>
         <a href="/dpf-sense/assets/regeneration.webp"><img src="/dpf-sense/assets/regeneration.webp" width="540" height="960" alt="Regeneration in progress" loading="lazy" decoding="async"></a>
         <figcaption>Regeneration in progress</figcaption>
@@ -66,7 +80,7 @@
   </section>
   <section id="setup">
     <h2>How to connect</h2>
-    <div class="grid">
+    <div class="dpf-grid">
       <div class="panel"><h3>Bluetooth Classic</h3><p>For Bluetooth Classic, pair the adapter in Android settings first. Open the Adapter tab in the app, select your model and device, and grant Nearby devices access if Android asks.</p></div>
       <div class="panel"><h3>ENET (OBD LAN)</h3><p>Connect the ENET (OBD LAN) cable to the vehicle’s OBD port and to your phone through a compatible USB-C Ethernet adapter. Select ENET in the Adapter tab. Use automatic address discovery if it is available for the selected profile.</p></div>
     </div>
@@ -74,7 +88,7 @@
   </section>
   <section id="plans">
     <h2>Free and Pro</h2>
-    <div class="grid">
+    <div class="dpf-grid">
       <div class="panel"><h3>Free</h3><p>Manual monitoring for up to one hour per session, live readings, and basic voice alerts.</p></div>
       <div class="panel"><h3>DPF Sense Pro</h3><p>Automatic monitoring, regeneration history, customizable dashboard cards, custom voice messages, and engine fault code reading. One-time purchase with no subscription.</p></div>
     </div>
@@ -97,9 +111,10 @@
   <section id="support">
 <h2>Get support</h2>
 <p>Email <a href="mailto:dragmark.apps@gmail.com">dragmark.apps@gmail.com</a> with your app version, Android version, adapter model and a description of the issue. Do not send your VIN or Bluetooth address. Review any log or screenshot before sharing it.</p>
-<p><a class="button" href="/dpf-sense/privacy.html#en">Read the privacy policy</a></p>
+<p><a class="button button-outline" href="/dpf-sense/privacy.html#en">Read the privacy policy</a></p>
   </section>
+  </div>
 </main>
-<footer>DPF Sense · DragMark Apps · <a href="mailto:dragmark.apps@gmail.com">dragmark.apps@gmail.com</a><br>Independent app. BMW is a trademark of its respective owner; no affiliation or endorsement is implied.</footer>
+<footer class="site-footer dpf-footer"><div class="shell">DPF Sense · <a href="/">DragMark Apps</a> · <a href="mailto:dragmark.apps@gmail.com">dragmark.apps@gmail.com</a><br>Independent app. BMW is a trademark of its respective owner; no affiliation or endorsement is implied.</div></footer>
 </body>
 </html>

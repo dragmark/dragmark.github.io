@@ -12,39 +12,53 @@
   <link rel="alternate" hreflang="it" href="https://dragmark.github.io/dpf-sense/it/">
   <link rel="alternate" hreflang="sl" href="https://dragmark.github.io/dpf-sense/sl/">
   <link rel="alternate" hreflang="x-default" href="https://dragmark.github.io/dpf-sense/">
+  <meta name="theme-color" content="#0b1018">
+  <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/dpf-sense/assets/site.css">
   <link rel="icon" href="/assets/dragmark-dm.png" type="image/png" sizes="192x192">
   <title>DPF Sense for BMW – Praćenje regeneracije DPF-a</title>
 </head>
 <body>
-<header>
-  <div class="header-inner">
-    <a class="brand" href="/dpf-sense/">DPF Sense for BMW</a>
-    <nav aria-label="DPF Sense for BMW – Praćenje regeneracije DPF-a">
+<a class="skip" href="#main">Prijeđi na sadržaj</a>
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="wordmark" href="/hr/"><img class="mark" src="/assets/dragmark-dm.png" alt="" width="36" height="36"><span>DragMark<span class="wordmark-apps"> Apps</span></span></a>
+    <nav class="site-nav dpf-nav" aria-label="DPF Sense for BMW – Praćenje regeneracije DPF-a">
       <a href="#screenshots">Prikazi aplikacije</a>
       <a href="#compatibility">Kompatibilnost</a>
       <a href="#support">Podrška</a>
     </nav>
-    <nav aria-label="Jezici" class="languages">
-      <a href="/dpf-sense/hr/" lang="hr" hreflang="hr" aria-current="page">Hrvatski</a>
-      <a href="/dpf-sense/en/" lang="en" hreflang="en">English</a>
-      <a href="/dpf-sense/de/" lang="de" hreflang="de">Deutsch</a>
-      <a href="/dpf-sense/fr/" lang="fr" hreflang="fr">Français</a>
-      <a href="/dpf-sense/it/" lang="it" hreflang="it">Italiano</a>
-      <a href="/dpf-sense/sl/" lang="sl" hreflang="sl">Slovenščina</a>
-    </nav>
+    <details class="dpf-language-picker">
+      <summary aria-label="Jezici">Hrvatski <span aria-hidden="true">⌄</span></summary>
+      <nav class="dpf-language-list" aria-label="Jezici">
+        <a href="/dpf-sense/hr/" lang="hr" hreflang="hr" aria-current="page">Hrvatski</a>
+        <a href="/dpf-sense/en/" lang="en" hreflang="en">English</a>
+        <a href="/dpf-sense/de/" lang="de" hreflang="de">Deutsch</a>
+        <a href="/dpf-sense/fr/" lang="fr" hreflang="fr">Français</a>
+        <a href="/dpf-sense/it/" lang="it" hreflang="it">Italiano</a>
+        <a href="/dpf-sense/sl/" lang="sl" hreflang="sl">Slovenščina</a>
+      </nav>
+    </details>
   </div>
 </header>
-<main>
-  <section class="hero">
-<h1>DPF Sense for BMW</h1>
-<p class="lead">Prati regeneraciju DPF-a na kompatibilnom BMW dizelu i primi glasovnu obavijest o početku i završetku ciklusa.</p>
-<p>Aplikacija za Android prikazuje očitanja motora i filtra dizelskih čestica u stvarnom vremenu. Za praćenje je potreban kompatibilan OBD-II adapter ili ENET (OBD LAN) kabel.</p>
-<p><a class="button" href="https://play.google.com/store/apps/details?id=hr.dpfmonitor">Preuzmi na Google Playu</a></p>
+<main id="main">
+  <section class="hero dpf-hero shell">
+    <div class="hero-copy">
+      <h1>DPF Sense <span>for BMW</span></h1>
+      <p class="lead">Prati regeneraciju DPF-a na kompatibilnom BMW dizelu i primi glasovnu obavijest o početku i završetku ciklusa.</p>
+      <p>Aplikacija za Android prikazuje očitanja motora i filtra dizelskih čestica u stvarnom vremenu. Za praćenje je potreban kompatibilan OBD-II adapter ili ENET (OBD LAN) kabel.</p>
+      <p><a class="button button-primary" href="https://play.google.com/store/apps/details?id=hr.dpfmonitor">Preuzmi na Google Playu</a></p>
+    </div>
+    <div class="hero-scene dpf-scene">
+      <a href="#screenshots">
+        <img src="/dpf-sense/assets/regeneration.webp" width="540" height="960" alt="Regeneracija u tijeku">
+      </a>
+    </div>
   </section>
-  <section id="screenshots">
+  <div class="shell dpf-content">
+    <section id="screenshots">
     <h2>Prikazi aplikacije</h2>
-    <div class="gallery">
+    <div class="dpf-gallery">
       <figure>
         <a href="/dpf-sense/assets/regeneration.webp"><img src="/dpf-sense/assets/regeneration.webp" width="540" height="960" alt="Regeneracija u tijeku" loading="lazy" decoding="async"></a>
         <figcaption>Regeneracija u tijeku</figcaption>
@@ -66,7 +80,7 @@
   </section>
   <section id="setup">
     <h2>Kako se spojiti</h2>
-    <div class="grid">
+    <div class="dpf-grid">
       <div class="panel"><h3>Bluetooth Classic</h3><p>Za Bluetooth Classic prvo upari adapter u postavkama Androida. U aplikaciji otvori karticu Adapter, odaberi model i uređaj te dopusti pristup obližnjim uređajima ako Android to zatraži.</p></div>
       <div class="panel"><h3>ENET (OBD LAN)</h3><p>Spoji ENET (OBD LAN) kabel na OBD priključak vozila i na telefon preko kompatibilnog USB-C Ethernet adaptera. U kartici Adapter odaberi ENET vezu. Za mrežnu adresu koristi automatsko otkrivanje ako je dostupno za odabrani profil.</p></div>
     </div>
@@ -74,7 +88,7 @@
   </section>
   <section id="plans">
     <h2>Besplatno i Pro</h2>
-    <div class="grid">
+    <div class="dpf-grid">
       <div class="panel"><h3>Besplatno</h3><p>Ručno praćenje do jednog sata po sesiji, očitanja uživo i osnovne glasovne obavijesti.</p></div>
       <div class="panel"><h3>DPF Sense Pro</h3><p>Automatsko praćenje, povijest regeneracija, prilagodljive kartice, vlastite glasovne poruke i očitanje kodova grešaka motora. Jednokratna kupnja bez pretplate.</p></div>
     </div>
@@ -97,9 +111,10 @@
   <section id="support">
 <h2>Trebaš pomoć?</h2>
 <p>Pošalji verziju aplikacije, verziju Androida, model adaptera i opis poteškoće na <a href="mailto:dragmark.apps@gmail.com">dragmark.apps@gmail.com</a>. Ne šalji VIN ni Bluetooth adresu. Pregledaj zapis ili snimku zaslona prije slanja.</p>
-<p><a class="button" href="/dpf-sense/privacy.html#hr">Pročitaj pravila privatnosti</a></p>
+<p><a class="button button-outline" href="/dpf-sense/privacy.html#hr">Pročitaj pravila privatnosti</a></p>
   </section>
+  </div>
 </main>
-<footer>DPF Sense · DragMark Apps · <a href="mailto:dragmark.apps@gmail.com">dragmark.apps@gmail.com</a><br>Neovisna aplikacija. BMW je zaštitni znak svojeg vlasnika. Aplikacija nije povezana s BMW-om niti je BMW podržava.</footer>
+<footer class="site-footer dpf-footer"><div class="shell">DPF Sense · <a href="/hr/">DragMark Apps</a> · <a href="mailto:dragmark.apps@gmail.com">dragmark.apps@gmail.com</a><br>Neovisna aplikacija. BMW je zaštitni znak svojeg vlasnika. Aplikacija nije povezana s BMW-om niti je BMW podržava.</div></footer>
 </body>
 </html>
